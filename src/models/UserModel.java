@@ -1,37 +1,82 @@
-package models;
+package Models;
+import java.util.ArrayList;
+import Services.UserService;
 
 public abstract class UserModel {
-    private final String id;
-    private final String name;
-    private final String password;
-    private final String email;
 
-    protected UserModel() {
-        this(null, null, null, null);
+    private ArrayList<UserModel> usersList = new ArrayList<UserModel>();
+    private String Name;
+    private String UserName;
+    private String Email;
+    private String Password;
+    private String Id;
+    
+    public UserModel(){
+    }
+    
+    public UserModel(String name, String username, String email, String password, String id) {
+        this.Name = name;
+        this.UserName = username;
+        this.Email = email;
+        this.Password = password;
+        this.Id = id;
     }
 
-    protected UserModel(String id, String name, String password, String email) {
-        this.id = id;
-        this.name = name;
-        this.password = password;
-        this.email = email;
-    }
-
-    public String getId() {
-        return id;
+    public void copy(UserService userService) {
+        usersList = userService.getArraylist();
     }
 
     public String getName() {
-        return name;
+        return Name;
     }
 
-    public String getPassword() {
-        return password;
+    public String getUsername() {
+        return UserName;
     }
 
     public String getEmail() {
-        return email;
+        return Email;
     }
 
-    public abstract void ShowMenu();
-}
+    public String getPassword() {
+        return Password;
+    }
+
+    public String getId() {
+        return Id;
+    }
+
+    public void setName(String name) {
+        this.Name = name;
+    }
+
+    public void setUsername(String username) {
+        for(UserModel user : usersList) {
+            if(user.getUsername().equals(username)) {
+                System.out.println(" Please choose a different username because Username already exists.");
+                return;
+            }
+        }
+        this.UserName = username;
+    }
+
+    public void setEmail(String email) {
+        this.Email = email;
+    }
+
+    public void setPassword(String password) {
+        this.Password = password;
+    }
+
+    public void setId(String id) {
+        for(UserModel user : usersList) {
+            if(user.getId().equals(id)) {
+                System.out.println(" Please choose a different ID because ID already exists..");
+                return;
+            }
+        }
+        this.Id = id;
+    }
+    
+    public abstract void ShowMenu(); 
+    }
