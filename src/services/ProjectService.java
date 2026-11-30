@@ -13,7 +13,7 @@ public class ProjectService {
 
 
     public void CreateProject(String name, String id, String description, String deadline, String managerId) {
-        AddProject(new Project(id, name, description, deadline, managerId));
+        AddProject(new Project(this,id,name,description,deadline,managerId));
     }
 
     public void AddProject(Project project) {
