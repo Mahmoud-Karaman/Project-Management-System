@@ -37,4 +37,22 @@ public class UserService {
     public ArrayList<UserModel> getUsers() {
         return new ArrayList<>(users);
     }
+
+    public boolean SearchUserById(String id) {
+        for (UserModel user : users) {
+            if (user.getId().equals(id)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean SearchUserByUserName(String username) {
+        for (UserModel user : users) {
+            if (user.getUserName().equals(username)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

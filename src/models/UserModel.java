@@ -1,10 +1,10 @@
-package Models;
-import java.util.ArrayList;
-import Services.UserService;
+package models;
+
+import services.UserService;
 
 public abstract class UserModel {
 
-    private ArrayList<UserModel> usersList = new ArrayList<UserModel>();
+    private UserService userService;
     private String Name;
     private String UserName;
     private String Email;
@@ -14,23 +14,24 @@ public abstract class UserModel {
     public UserModel(){
     }
     
-    public UserModel(String name, String username, String email, String password, String id) {
-        this.Name = name;
-        this.UserName = username;
-        this.Email = email;
-        this.Password = password;
-        this.Id = id;
+    public UserModel(UserService userService) {
+        this.userService = userService;
     }
 
-    public void copy(UserService userService) {
-        usersList = userService.getArraylist();
+    public UserModel(String name, String username, String email, String password, String id) {
+        this.Name = name;
+        setUserName(username);
+        this.Email = email;
+        this.Password = password;
+        setId(id);
     }
+
 
     public String getName() {
         return Name;
     }
 
-    public String getUsername() {
+    public String getUserName() {
         return UserName;
     }
 
@@ -50,13 +51,10 @@ public abstract class UserModel {
         this.Name = name;
     }
 
-    public void setUsername(String username) {
-        for(UserModel user : usersList) {
-            if(user.getUsername().equals(username)) {
-                System.out.println(" Please choose a different username because Username already exists.");
-                return;
-            }
-        }
+    public void setUserName(String username) {
+        if(userService != null && userService.SearchUserByUserName(username)) 
+            System.out.println(" Username already exists.");
+         else
         this.UserName = username;
     }
 
@@ -69,12 +67,9 @@ public abstract class UserModel {
     }
 
     public void setId(String id) {
-        for(UserModel user : usersList) {
-            if(user.getId().equals(id)) {
-                System.out.println(" Please choose a different ID because ID already exists..");
-                return;
-            }
-        }
+        if(userService != null && userService.SearchUserById(id)) 
+            System.out.println(" ID already exists.");
+         else
         this.Id = id;
     }
     

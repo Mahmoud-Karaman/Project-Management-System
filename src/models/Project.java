@@ -1,6 +1,8 @@
 package models;
 
+import services.ProjectService;
 public class Project {
+    private ProjectService projectService;
     private String id;
     private String name;
     private String description;
@@ -10,8 +12,12 @@ public class Project {
     public Project() {
     }
 
-    public Project(String id, String name, String description, String deadLine, String managerId) {
-        this.id = id;
+    public Project(ProjectService projectService) {
+        this.projectService = projectService;
+    }
+    public Project(ProjectService projectService, String id, String name, String description, String deadLine, String managerId) {
+        this.projectService = projectService;
+        setId(id);
         this.name = name;
         this.description = description;
         this.deadLine = deadLine;
@@ -23,7 +29,11 @@ public class Project {
     }
 
     public void setId(String id) {
-        this.id = id;
+        if(projectService != null && projectService.SearchProjectById(id)) 
+            System.out.println(" ID already exists.");
+         else 
+            this.id = id;
+        
     }
 
     public String getName() {

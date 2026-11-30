@@ -35,18 +35,19 @@ public class ProjectService {
         return null;
     }
 
-    public void searchProjectByid(String id) {
+    public boolean SearchProjectById(String id) {
         if(id==null){
-            System.out.println("ID cannot be null !");
+            return false;
         }
         for (int index = 0; index < projects.size(); index++) {
             if (id.equals(projects.get(index).getId())) {
-                System.out.println("Project Found ! project  Name : "+projects.get(index).getName());
+                return true;
             }
 
     }
-    System.out.println("Projedt is not found !");
-    }
+    return false;
+    
+}
 
 
     public void ViewTasksPerStatus(TheStatus status) {
