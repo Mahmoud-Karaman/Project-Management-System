@@ -7,6 +7,7 @@ import models.Task;
 import models.TheStatus;
 import models.ThePriority;
 
+
 public class TaskService {
 
     private final ArrayList<Task> Tasks;
@@ -48,26 +49,43 @@ public class TaskService {
 
         return null;
     }
+    
+     public boolean SearchTaskById(String id) {
 
-    public void UpdateTaskStatus(String id, TheStatus status) {
+        if (id == null) {
+            return false;
+        }
 
-        if (id == null || status == null) {
-            return;
+        for (int i = 0; i < Tasks.size(); i++) {
+
+            if (id.equals(Tasks.get(i).getId())) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+ public boolean UpdateTaskStatus(String taskId, String teamId, TheStatus status) {
+
+        if (taskId == null || teamId == null || status == null) {
+            return false;
         }
 
         for (int index = 0; index < Tasks.size(); index++) {
 
-            if (id.equals(Tasks.get(index).getId())) {
+            if (taskId.equals(Tasks.get(index).getId())
+                    && teamId.equals(Tasks.get(index).getTeamId())) {
 
                 Tasks.get(index).setStatus(status);
-                
-                return;
+
+                return true;
             }
         }
+                return false;
 
-        
-    }
-
+ }
+ 
     public void AssignTaskToTeam(String taskId, String teamId) {
 
         if (taskId == null || teamId == null) {
@@ -86,7 +104,50 @@ public class TaskService {
 
         
     }
+public void ViewTasks(String teamId) {
 
+    if (Tasks.isEmpty()) {
+        System.out.println("No tasks assigned.");
+        return;
+    }
+
+    for (Task task : Tasks) {
+
+        if (task.getTeamId() != null &&  task.getTeamId().equals(teamId)) {
+
+            System.out.println("Task ID: " + task.getId());
+            System.out.println("Title: " + task.getTitle());
+            System.out.println("Description: " + task.getDescription());
+            System.out.println("Status: " + task.getStatus());
+            System.out.println("Priority: " + task.getPriority());
+            System.out.println("Progress: " + task.getProgress() + "%");
+            System.out.println("------------------------");
+        }
+    }
+}
+
+
+
+public void ViewTasks(String projectId, String teamId) {
+
+    if (Tasks.isEmpty()) {  System.out.println("No tasks assigned.");
+        return;
+    }
+
+    for (Task task : Tasks) {
+
+        if (task.getProjectId() != null && task.getProjectId().equals(projectId)) {
+
+            System.out.println("Task ID: " + task.getId());
+            System.out.println("Title: " + task.getTitle());
+            System.out.println("Description: " + task.getDescription());
+            System.out.println("Status: " + task.getStatus());
+            System.out.println("Priority: " + task.getPriority());
+            System.out.println("Progress: " + task.getProgress() + "%");
+            System.out.println("------------------------");
+        }
+    }
+}
     public void ShowMostLoadTeam() {
 
         if (Tasks.isEmpty()) {
