@@ -29,7 +29,7 @@ public class TeamMember extends UserModel {
     }
 
     public void ViewTasks() {
-        taskService.ViewTasksByTeamId(getId());
+        taskService.ViewTasks(getId());
     }
 
     public void UpdateTaskStatus(String taskId, TheStatus newStatus) {

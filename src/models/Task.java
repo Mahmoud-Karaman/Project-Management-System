@@ -65,7 +65,7 @@ public class Task {
     }
 
     public void setId(String id) { 
-            if(taskService != null && taskService.SerchTaskById(id) ) 
+            if(taskService != null && taskService.SearchTaskById(id) ) 
                 System.out.println(" ID already exists.");
             else
         this.Id = id;

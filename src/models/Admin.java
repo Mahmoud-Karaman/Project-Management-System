@@ -12,12 +12,12 @@ public class Admin extends UserModel {
     }
 
     public Admin(UserService userService, ProjectService projectService) {
-        this(null, null, null, null, userService, projectService);
+        this(null, null, null, null,null, userService, projectService);
     }
 
-    public Admin(String id, String name, String password, String email,
+    public Admin(String id, String name,String username, String password, String email,
                  UserService userService, ProjectService projectService) {
-        super(id, name, password, email);
+        super(id, name,username, password, email);
         this.userService = userService;
         this.projectService = projectService;
     }
