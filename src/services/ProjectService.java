@@ -3,7 +3,6 @@ package services;
 import java.util.ArrayList;
 
 import models.Project;
-import models.TheStatus;
 
 public class ProjectService {
     private final ArrayList<Project>projects;
@@ -50,15 +49,4 @@ public class ProjectService {
 }
 
 
-    public void ViewTasksPerStatus(TheStatus status) {
-    }
-
-    public void CountTaskPerStatus(TheStatus status) {
-    }
-
-    public void CountTasks() {
-    }
-
-    public void ViewDoneProjects() {
-    }
 }

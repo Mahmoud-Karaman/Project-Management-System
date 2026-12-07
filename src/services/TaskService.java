@@ -128,7 +128,7 @@ public void ViewTasks(String teamId) {
 
 
 
-public void ViewTasks(String projectId, String teamId) {
+public void ViewTasks(String projectId, int a) {
 
     if (Tasks.isEmpty()) {  System.out.println("No tasks assigned.");
         return;
@@ -148,7 +148,7 @@ public void ViewTasks(String projectId, String teamId) {
         }
     }
 }
-    public void ShowMostLoadTeam() {
+    public void ShowMostLoadTeam(String projectId) {
 
         if (Tasks.isEmpty()) {
             
@@ -159,7 +159,9 @@ public void ViewTasks(String projectId, String teamId) {
         int maxTasks = 0;
 
         for (int i = 0; i < Tasks.size(); i++) {
-
+            if (projectId != null && !projectId.equals(Tasks.get(i).getProjectId())) {
+                continue;
+            }
             String teamId = Tasks.get(i).getTeamId();
             int count = 0;
 
@@ -182,5 +184,88 @@ public void ViewTasks(String projectId, String teamId) {
     System.out.println("Number of Tasks: " + maxTasks);
 }
     }
+public int CountTasksByStatus(TheStatus status , String projectId) {
 
+        if (status == null) {
+            return 0;
+        }
+
+        int count = 0;
+
+        for (int index = 0; index < Tasks.size(); index++) {
+
+            if (status.equals(Tasks.get(index).getStatus()) && projectId.equals(Tasks.get(index).getProjectId())) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    public void ViewTasksByStatus(TheStatus status , String projectId) {
+
+        if (status == null) {
+            return;
+        }
+
+        for (int index = 0; index < Tasks.size(); index++) {
+
+            if (status.equals(Tasks.get(index).getStatus()) && projectId.equals(Tasks.get(index).getProjectId())) {
+                System.out.println("Task ID: " + Tasks.get(index).getId());
+                System.out.println("Title: " + Tasks.get(index).getTitle());
+                System.out.println("Description: " + Tasks.get(index).getDescription());
+                System.out.println("Priority: " + Tasks.get(index).getPriority());
+                System.out.println("Progress: " + Tasks.get(index).getProgress());
+                System.out.println("Project ID: " + Tasks.get(index).getProjectId());
+                System.out.println("Team ID: " + Tasks.get(index).getTeamId());
+                System.out.println("---------------------------");
+            }
+        }
+    }
+
+
+    public int CountTasks(String projectId) {
+
+        if (projectId == null) {
+            return 0;
+        }
+
+        int count = 0;
+
+        for (int index = 0; index < Tasks.size(); index++) {
+
+            if (projectId.equals(Tasks.get(index).getProjectId())) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+
+    public void ViewDoneProjects(String projectId) {
+
+        if (projectId == null) {
+            return;
+        }
+
+        boolean Check = true;
+
+        for (int index = 0; index < Tasks.size(); index++) {
+
+            if (projectId.equals(Tasks.get(index).getProjectId())) {
+
+                if (!TheStatus.DONE.equals(Tasks.get(index).getStatus())) {
+                    Check = false;
+                    break;
+                }
+            }
+        }
+
+        if (Check) {
+            System.out.println("All tasks in project " + projectId + " are completed.");
+        } else {
+            System.out.println("Not all tasks in project " + projectId + " are completed.");
+        }
+    }
 }

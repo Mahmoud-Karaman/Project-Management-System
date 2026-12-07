@@ -1,7 +1,5 @@
 package models;
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
 import services.TaskService;
 
 public class TeamMember extends UserModel {
