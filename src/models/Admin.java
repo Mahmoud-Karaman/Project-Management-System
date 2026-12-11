@@ -17,7 +17,7 @@ public class Admin extends UserModel {
 
     public Admin(String id, String name,String username, String password, String email,
                  UserService userService, ProjectService projectService) {
-        super(id, name,username, password, email);
+        super(name, username, email, password, id);
         this.userService = userService;
         this.projectService = projectService;
     }
@@ -25,10 +25,10 @@ public class Admin extends UserModel {
     @Override
     public void ShowMenu() {
         System.out.println("Admin Menu:");
-        System.out.println("2. Add Member");
-        System.out.println("3. Add Project");
-        System.out.println("4. Delete Project");
-        System.out.println("5. Exit");
+        System.out.println("1. Add Member");
+        System.out.println("2. Add Project");
+        System.out.println("3. Delete Project");
+        System.out.println("4. Exit");
     }
 
     public void AddMember(UserModel user) {

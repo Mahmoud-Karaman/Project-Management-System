@@ -3,16 +3,21 @@ package services;
 
 import java.util.ArrayList;
 
+import models.Project;
 import models.Task;
 import models.TheStatus;
 import models.ThePriority;
 
 
 public class TaskService {
-
+    private ProjectService projectService;
     private final ArrayList<Task> Tasks;
 
     public TaskService() {
+        Tasks = new ArrayList<>();
+    }
+    public TaskService(ProjectService projectService) {
+        this.projectService = projectService;
         Tasks = new ArrayList<>();
     }
 
@@ -66,9 +71,9 @@ public class TaskService {
         return false;
     }
 
- public boolean UpdateTaskStatus(String taskId, String teamId, TheStatus status) {
+ public boolean UpdateTaskStatus(String taskId, String teamId, TheStatus status ,int progress) {
 
-        if (taskId == null || teamId == null || status == null) {
+        if (taskId == null || teamId == null || status == null || progress < 0 || progress > 100) {
             return false;
         }
 
@@ -78,7 +83,16 @@ public class TaskService {
                     && teamId.equals(Tasks.get(index).getTeamId())) {
 
                 Tasks.get(index).setStatus(status);
-
+                if (status == TheStatus.DONE) {
+                    Tasks.get(index).setProgress(100);
+                }
+                else if (status == TheStatus.IN_PROGRESS) {
+                    Tasks.get(index).setProgress(progress);
+                }
+                else{
+                    
+                    Tasks.get(index).setProgress(0);
+                }
                 return true;
             }
         }
@@ -104,7 +118,7 @@ public class TaskService {
 
         
     }
-public void ViewTasks(String teamId) {
+public void ViewTasksAssignedToTeam(String teamId) {
 
     if (Tasks.isEmpty()) {
         System.out.println("No tasks assigned.");
@@ -128,7 +142,7 @@ public void ViewTasks(String teamId) {
 
 
 
-public void ViewTasks(String projectId, int a) {
+public void ViewTasksAssignedToProject(String projectId) {
 
     if (Tasks.isEmpty()) {  System.out.println("No tasks assigned.");
         return;
@@ -243,29 +257,53 @@ public int CountTasksByStatus(TheStatus status , String projectId) {
     }
 
 
-    public void ViewDoneProjects(String projectId) {
+public void ViewDoneProjects(String managerId) {
+    if (managerId == null || projectService == null) {
+        return;
+    }
 
+    boolean hasProjects = false;
+
+    for (Project project : projectService.getProjects()) {
+        if (managerId.equals(project.getManagerId())) {
+            hasProjects = true;
+            boolean allTasksDone = true;
+            boolean hasTasks = false;
+
+            for (Task task : Tasks) {
+                if (project.getId().equals(task.getProjectId())) {
+                    hasTasks = true;
+                    if (!TheStatus.DONE.equals(task.getStatus())) {
+                        allTasksDone = false;
+                        break;
+                    }
+                }
+            }
+
+            if (!hasTasks) {
+                System.out.println("Project " + project.getId() + " has no tasks.");
+            } else if (allTasksDone) {
+                System.out.println("All tasks in project " + project.getId() + " are completed.");
+            } else {
+                System.out.println("Not all tasks in project " + project.getId() + " are completed.");
+            }
+        }
+    }
+
+    if (!hasProjects) {
+        System.out.println("No projects found for manager " + managerId + ".");
+    }
+}    public void DeleteTasksByProjectId(String projectId) {
         if (projectId == null) {
             return;
         }
 
-        boolean Check = true;
-
         for (int index = 0; index < Tasks.size(); index++) {
 
             if (projectId.equals(Tasks.get(index).getProjectId())) {
-
-                if (!TheStatus.DONE.equals(Tasks.get(index).getStatus())) {
-                    Check = false;
-                    break;
-                }
+                Tasks.remove(index);
+                index--;
             }
-        }
-
-        if (Check) {
-            System.out.println("All tasks in project " + projectId + " are completed.");
-        } else {
-            System.out.println("Not all tasks in project " + projectId + " are completed.");
         }
     }
 }

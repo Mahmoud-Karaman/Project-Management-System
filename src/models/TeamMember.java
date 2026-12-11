@@ -14,8 +14,8 @@ public class TeamMember extends UserModel {
     }
 
     public TeamMember(TaskService taskService, String name, String username, String email, String password, String id) {
-        this.taskService = taskService;
         super(name, username, email, password, id);
+        this.taskService = taskService;
     }
 
     @Override
@@ -27,11 +27,11 @@ public class TeamMember extends UserModel {
     }
 
     public void ViewTasks() {
-        taskService.ViewTasks(getId());
+        taskService.ViewTasksAssignedToTeam(getId());
     }
 
-    public void UpdateTaskStatus(String taskId, TheStatus newStatus) {
-            taskService.UpdateTaskStatus(getId(),taskId, newStatus);
+    public void UpdateTaskStatus(String taskId, TheStatus newStatus , int progress) {
+            taskService.UpdateTaskStatus(taskId,getId(), newStatus, progress);
     }
 
 

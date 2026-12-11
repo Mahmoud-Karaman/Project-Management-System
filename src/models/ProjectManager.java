@@ -42,8 +42,8 @@ public class ProjectManager extends UserModel {
 
  
 
-    public void CreateProject(String id, String name, String description, String deadLine) {
-        projectService.CreateProject(name, id, description, deadLine, getId());
+    public void AddProject(String id, String name, String description, String deadLine) {
+        projectService.AddProject(new Project(projectService, id, name, description, deadLine, getId()));
     }
 
     public Project DeleteProject(String projectId) {
@@ -59,7 +59,7 @@ public class ProjectManager extends UserModel {
     }
 
     public void ViewTasks() {
-        taskService.ViewTasks(getId(),0);
+        taskService.ViewTasksAssignedToProject(getId());
     }
 
     public Task CreateTask(String id, String title, String description, TheStatus status,
@@ -75,19 +75,19 @@ public class ProjectManager extends UserModel {
         taskService.AssignTaskToTeam(taskId, teamId);
     }
 
-    public void ViewTasksByStatus(TheStatus status) {
-        taskService.ViewTasksByStatus(status, getId());
+    public void ViewTasksByStatus(TheStatus status, String projectId) {
+        taskService.ViewTasksByStatus(status, projectId);
     }
 
-    public int CountTasksByStatus(TheStatus status) {
-        return taskService.CountTasksByStatus(status, getId());
+    public int CountTasksByStatus(TheStatus status, String projectId) {
+        return taskService.CountTasksByStatus(status, projectId);
     }
 
-    public int CountTasks() {
-        return taskService.CountTasks(getId());
+    public int CountTasks(String projectId) {
+        return taskService.CountTasks(projectId);
     }
 
-    public void ShowMostLoadTeam() {
-        taskService.ShowMostLoadTeam(getId());
+    public void ShowMostLoadTeam(String projectId) {
+        taskService.ShowMostLoadTeam(projectId);
     }
 }
