@@ -21,16 +21,21 @@ public class UserService {
     }
 
     public void AddMember(UserModel user) {
-        if (user == null || user.getId() == null || user.getId().isEmpty()) {
-            return;
-        }
+        if (user == null
+        || user.getId() == null || user.getId().isEmpty()
+        || user.getUserName() == null || user.getUserName().isEmpty()) {
+    return;
+}
 
-        for (UserModel member : users) {
-            if (user.getId().equals(member.getId())) {
+        if (SearchUserById(user.getId())) {
+                System.out.println("ID already exists.");
                 return;
             }
-        }
 
+        if (SearchUserByUserName(user.getUserName())) {
+            System.out.println("Username already exists.");
+            return;
+        }
         users.add(user);
     }
 
