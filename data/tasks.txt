@@ -1,0 +1,4 @@
+task1|Task 1 for Project 1|Description of Task 1|IN_PROGRESS|HIGH|44|proj1|tm1
+task2|Task 2 for Project 1|Description of Task 2|DONE|MEDIUM|100|proj1|tm1
+task3|Task 1 for Project 2|Description of Task 3|IN_PROGRESS|LOW|76|proj2|tm2
+task4|Task 2 for Project 2|Description of Task 4|DONE|LOW|100|proj2|tm2

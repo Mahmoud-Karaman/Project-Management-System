@@ -1,0 +1,5 @@
+ADMIN|admin1|Admin User|adminuser|admin@example.com|adminpass
+MANAGER|pm1|Project Manager|projectmanager|pm@example.com|pmpass
+MEMBER|tm1|Team1 Member|teammember1|tm@example1.com|tmpass1
+MEMBER|tm2|Team2 Member|teammember2|tm@example2.com|tmpass2
+MEMBER|tm3|Team3 Member|teammember3|tm@example3.com|tmpass3

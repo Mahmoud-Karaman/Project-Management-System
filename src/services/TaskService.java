@@ -20,7 +20,9 @@ public class TaskService {
         this.projectService = projectService;
         Tasks = new ArrayList<>();
     }
-
+    public ArrayList<Task> getTasks() {
+        return Tasks;
+    }
     public Task CreateTask(String id, String title, String description,TheStatus status, ThePriority priority, int progress,String projectId, String teamId) {
 
         Task task = new Task();
